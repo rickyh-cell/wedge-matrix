@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wedge Matrix</title>
+<link rel="stylesheet" href="styles.css"/>
+<link rel="manifest" href="manifest.json"/>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+  <h1>Wedge Matrix</h1>
+  <div class="subhead">Target → pick shot → log proximity. Recommendations learn what you hit closest.</div>
+</header>
+
+<section class="panel">
+  <div class="panel-title">Conditions</div>
+
+  <div class="field">
+    <label>Temperature: <span id="tempValue">20</span>°C</label>
+    <input type="range" min="5" max="35" value="20" id="tempSlider"/>
+  </div>
+
+  <div class="field">
+    <label>Lie</label>
+    <select id="lieSelect">
+      <option value="0">Fairway</option>
+      <option value="-0.05">Rough</option>
+      <option value="-0.08">Heavy rough</option>
+    </select>
+  </div>
+
+  <div class="muted" id="conditionsNote"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-title">Target distance</div>
+  <div class="target-row">
+    <input type="number" id="targetInput" placeholder="Distance (m)" inputmode="decimal"/>
+    <button id="findBtn" type="button">Find shot</button>
+  </div>
+
+  <div id="targetCards" class="shot-cards"></div>
+</section>
+
+<section class="panel" id="logPanel" style="display:none;">
+  <div class="panel-title">Log shot</div>
+
+  <div class="log-title" id="logTitle">—</div>
+  <div class="muted" id="logMeta">—</div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label>Proximity to pin (m)</label>
+      <input type="number" id="proxInput" inputmode="decimal" placeholder="e.g. 5.5"/>
+      <div class="muted">Distance from ball to hole after the shot.</div>
+    </div>
+
+    <div class="field">
+      <label>Outcome (optional)</label>
+      <select id="outcomeSelect">
+        <option value="">Select…</option>
+        <option value="hit_green">Hit green</option>
+        <option value="short">Short</option>
+        <option value="long">Long</option>
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+        <option value="bunker">Bunker</option>
+        <option value="water">Water</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Notes (optional)</label>
+    <input type="text" id="notesInput" placeholder="e.g. flighted, slight flyer…"/>
+  </div>
+
+  <div class="actions">
+    <button id="saveLogBtn" type="button">Save log</button>
+    <button id="cancelLogBtn" type="button" class="ghost">Cancel</button>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-title">Matrix</div>
+  <table id="matrixTable"></table>
+  <div class="muted">Tap any matrix cell to edit your base carry + rollout. Recommendation cards will still highlight the chosen cell.</div>
+</section>
+
+<section class="panel">
+  <div class="panel-title">Performance</div>
+  <div class="stats">
+    <div><span class="muted">Logs</span><div class="stat" id="statCount">0</div></div>
+    <div><span class="muted">Avg proximity</span><div class="stat" id="statAvgProx">—</div></div>
+    <div><span class="muted">Best shot</span><div class="stat" id="statBest">—</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="statsTable"></table>
+  </div>
+
+  <div class="actions">
+    <button id="clearLogsBtn" type="button" class="ghost">Clear logs</button>
+  </div>
+</section>
+
+</div>
+
+
+    <div class="muted" id="editModalMeta">—</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Carry (m)</label>
+        <input type="number" id="editCarryInput" inputmode="decimal" placeholder="e.g. 88"/>
+      </div>
+      <div class="field">
+        <label>Rollout (m)</label>
+        <input type="number" id="editRollInput" inputmode="decimal" placeholder="e.g. 6"/>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="saveNumbersBtn" type="button">Save numbers</button>
+      <button id="cancelNumbersBtn" type="button" class="ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

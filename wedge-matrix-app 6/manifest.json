@@ -1,0 +1,8 @@
+{
+  "name": "Wedge Matrix",
+  "short_name": "Wedges",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
